@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Aula interactiva</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #1e1e1e;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.aula {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mesas {
+  display: grid;
+  grid-template-columns: repeat(6, 70px);
+  gap: 12px;
+}
+
+.mesa {
+  width: 70px;
+  height: 45px;
+  background: #3b82f6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  user-select: none;
+}
+
+.mesa.seleccionada {
+  background: #22c55e;
+}
+
+.abajo {
+  display: flex;
+  gap: 30px;
+  margin-top: 25px;
+}
+
+.escritorio {
+  width: 160px;
+  height: 60px;
+  background: #a16207;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+}
+
+.pizarron {
+  width: 320px;
+  height: 90px;
+  background: #15803d;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="aula">
+  <div class="mesas" id="mesas"></div>
+
+  <div class="abajo">
+    <div class="escritorio">ESCRITORIO<br>DEL PROFE</div>
+    <div class="pizarron">PIZARRÓN</div>
+  </div>
+</div>
+
+<script>
+const contenedor = document.getElementById("mesas");
+
+let numero = 30;
+for (let i = 0; i < 30; i++) {
+  const mesa = document.createElement("div");
+  mesa.className = "mesa";
+  mesa.textContent = "M" + numero;
+  numero--;
+
+  mesa.onclick = () => {
+    mesa.classList.toggle("seleccionada");
+  };
+
+  contenedor.appendChild(mesa);
+}
+</script>
+
+</body>
+</html>
